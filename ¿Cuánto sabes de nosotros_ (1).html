@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>¿Cuánto sabes de nosotros?</title>
+<meta name="claude:search" content="Juego de preguntas con dieciséis preguntas de opción múltiple sobre una pareja a distancia entre México y Argentina. Cada respuesta da un comentario divertido, hay barra de progreso, puntaje final con un mensaje distinto según el resultado y un vale de premio. Estilo colorido de pegatinas con bordes gruesos.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap">
+<style>
+/* Concepto: juego de pegatinas con bordes gruesos y sombra dura; amarillo mango y rosa. */
+:root{--bg:#FFE066;--ink:#2B1B2E;--card:#FFFFFF;--pink:#FF5C8A;--teal:#2EC4B6;--ok:#2EC4B6;--no:#FF6B6B;--soft:#5A4660;--font-d:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--font-b:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2B1B2E;--ink:#FFF3C4;--card:#3B2740;--pink:#FF7AA8;--teal:#4AD6C8;--soft:#D9C3DC;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2B1B2E;--ink:#FFF3C4;--card:#3B2740;--pink:#FF7AA8;--teal:#4AD6C8;--soft:#D9C3DC;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:17px;line-height:1.5;
+ background-image:radial-gradient(var(--ink) 1px,transparent 1.4px);background-size:26px 26px;background-position:0 0;
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:640px;margin:0 auto;padding-block:28px 60px}
+.sticker{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:22px 20px}
+h1{font-family:var(--font-d);font-weight:800;font-size:clamp(34px,9vw,54px);line-height:1;margin:0 0 10px;text-wrap:balance}
+h1 mark{background:var(--pink);color:#fff;padding:0 .18em;border-radius:10px;border:3px solid var(--ink)}
+.tag{display:inline-block;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);border-radius:99px;padding:3px 12px;background:var(--teal);color:#1b1b1b;margin-bottom:14px}
+.btn{font:inherit;font-weight:800;font-family:var(--font-d);font-size:18px;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 22px;min-height:48px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible,.opt:focus-visible,.tg:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.tg{font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.pb{height:16px;border:3px solid var(--ink);border-radius:99px;background:var(--card);overflow:hidden;margin-bottom:16px}
+.pb b{display:block;height:100%;width:0;background:var(--teal);transition:width .35s}
+.q{font-family:var(--font-d);font-weight:800;font-size:clamp(22px,5.5vw,28px);line-height:1.15;margin:0 0 16px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:left;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:12px 14px;min-height:48px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .08s}
+.opt:hover:not(:disabled){transform:translate(-1px,-1px)}
+.opt.ok{background:var(--ok);color:#102a27;font-weight:600}
+.opt.no{background:var(--no);color:#2a0d0d}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border:3px dashed var(--ink);border-radius:14px;padding:12px 14px;display:none}
+.fb.on{display:block}
+.n{margin-top:16px;text-align:right}
+.score{font-family:var(--font-d);font-weight:800;font-size:clamp(56px,16vw,96px);line-height:1;margin:6px 0}
+.vale{margin-top:22px;border:3px dashed var(--ink);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.vale b{font-family:var(--font-d)}
+.sc{display:none}.sc.on{display:block}
+.pop{position:fixed;pointer-events:none;z-index:9;font-size:26px;animation:pp 1.2s ease-out forwards}
+@keyframes pp{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
+footer{text-align:center;margin-top:26px;color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span class="tag" id="tag">Juego para vos, Yaye</span><button class="tg" id="tg" type="button" aria-label="Cambiar entre día y noche">Día / noche</button></div>
+
+ <section class="sticker sc on" id="s-start">
+  <h1>¿Cuánto sabés<br>de <mark>nosotros</mark>?</h1>
+  <p>Dieciséis preguntas sobre vos, sobre mí y sobre nosotros. Si fallás alguna no pasa nada, bebota. Pero si las acertás todas, hay premio doble, jeje.</p>
+  <button class="btn" id="go" type="button">Empezar</button>
+ </section>
+
+ <section class="sticker sc" id="s-q" aria-live="polite">
+  <div class="pb" aria-hidden="true"><b id="pb"></b></div>
+  <p class="tag" id="qn" style="background:var(--bg)"></p>
+  <h2 class="q" id="q"></h2>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <div class="n"><button class="btn" id="next" type="button" hidden>Siguiente</button></div>
+ </section>
+
+ <section class="sticker sc" id="s-end">
+  <p class="tag">Resultado</p>
+  <div class="score" id="score"></div>
+  <h2 class="q" id="et"></h2>
+  <p id="em"></p>
+  <div class="vale" id="vale"></div>
+  <p style="margin-top:20px"><button class="btn" id="again" type="button">Jugar otra vez</button></p>
+ </section>
+ <footer>🇲🇽 México · Argentina 🇦🇷</footer>
+</div>
+<script>
+const Q=[
+ {q:"¿De qué equipo soy hincha?",o:["Boca","River","San Lorenzo","Racing"],a:1,f:["River, bebota. Y no se negocia jaja.","Era River, wawa. Después lo anotás, jeje."]},
+ {q:"¿Cómo tomo el mate?",o:["Dulce, con mucha azúcar","Con leche","Amargo","No tomo mate"],a:2,f:["Amargo. Sos la mejor, lo sabías.","Amargo, mi niña. Para vos quizá algún día lo pruebo dulce."]},
+ {q:"¿Qué artista escucho más en Spotify?",o:["Duki","Coldplay","Prince Royce","Bad Bunny"],a:0,f:["Duki, más de 1.500 reproducciones. Sí, estoy enfermo jaja.","Duki, por muchísimo. Después viene YSY A."]},
+ {q:"¿Quién escribió primero, vos o yo?",o:["Yo","Vos","Fue a la vez","Un amigo nuestro"],a:1,f:["Vos, Yaye. Mil gracias por escribirme.","Fuiste vos, wawa. Yo solo pregunté por un anime y vos me contestaste."]},
+ {q:"¿Qué día fue el primer mensaje?",o:["20 de agosto","25 de agosto","1 de septiembre","14 de septiembre"],a:1,f:["25 de agosto. Mirá si me voy a olvidar.","25 de agosto. Ese día empezó todo, bebota."]},
+ {q:"¿Sobre qué anime era la primera pregunta?",o:["Naruto","One Piece","El verano en que Hikaru murió","Shingeki no Kyojin"],a:2,f:["Hikaru. Gracias a una pregunta re tonta.","Hikaru. Fue la mejor excusa de mi vida jaja."]},
+ {q:"¿Qué nombre cortito me ofreciste la primera noche?",o:["Yaye o Gigi","Mango","Wawa","Nena"],a:0,f:["Yaye o Gigi. Yo me quedé con Yaye 🇲🇽.","Yaye… o Gigi. Y yo te guardé como Yaye con la bandera, jeje."]},
+ {q:"¿Cómo te tengo guardada en mi celular?",o:["Yaye","Corazón De Mango","Mi novia","Gigi"],a:1,f:["Corazón De Mango. Con el corazón y todo.","Corazón De Mango, bebota. Ni lo dudes."]},
+ {q:"¿Qué significa \"wawa\"?",o:["Amigo","Bebé","Mango","Estrella"],a:1,f:["Bebé. Desde el 29 de agosto es tuyo.","Bebé, mi niña. Ya te lo dije mil veces jaja."]},
+ {q:"¿Qué noche fue el primer \"te amo\"?",o:["31 de agosto","5 de septiembre","22 de septiembre","5 de octubre"],a:0,f:["La noche del 31 de agosto. Todavía lo siento.","El 31 de agosto, de noche. El 5 de septiembre vino la lista."]},
+ {q:"¿Cuántas cosas tenía la lista de lo que me gusta de vos?",o:["50","80","100","1000"],a:2,f:["100. Y me quedé corto, bebota.","Eran 100. Después me pusiste a hacer un poema por cada una jaja."]},
+ {q:"¿Qué día es tu cumpleaños?",o:["14 de septiembre","14 de agosto","5 de septiembre","24 de septiembre"],a:0,f:["14 de septiembre. ¿Cómo no lo voy a saber?","14 de septiembre, tonta. Cumpliste 24 y te hice una web."]},
+ {q:"¿De qué color son las flores que te hice llegar?",o:["Rojas","Blancas","Amarillas","Rosas"],a:2,f:["Amarillas. Tu primera vez, mi niña.","Amarillas. Las miro y me acuerdo de vos."]},
+ {q:"¿Qué dibujo lleva el pijama que más me gusta de vos?",o:["Hello Kitty","Naruto","Kuromi","One Piece"],a:1,f:["Naruto. Mi favorita, la ninja.","Naruto, Yaye. La foto que más me gusta."]},
+ {q:"¿Qué hora es nuestra hora?",o:["12:34","11:11","22:22","3:33"],a:1,f:["11:11, a tu hora o a la mía.","11:11. Pedí tu deseo, que yo ya pedí el mío."]},
+ {q:"¿Cómo se llama la canción en japonés que te hice?",o:["Sakura","Aishiteru","Kaeru basho","Hikari"],a:2,f:["Kaeru basho: el lugar al que vuelvo. Sos vos.","Kaeru basho, el lugar al que vuelvo. Es tuyo, wawa."]},
+ {q:"¿Cuál es el plan para vernos?",o:["Primero voy yo a México","Primero venís vos","Nos vemos en Japón","Nos mudamos a España"],a:0,f:["Primero voy yo a verte y, si Dios quiere, después venís vos.","Primero viajo yo a México, y después te venís conmigo, si Dios quiere."]}
+];
+const $=id=>document.getElementById(id);let i=0,sc=0,lock=false;
+function show(id){document.querySelectorAll(".sc").forEach(e=>e.classList.toggle("on",e.id===id))}
+function pop(x,y,ch){for(let k=0;k<6;k++){const p=document.createElement("div");p.className="pop";p.textContent=ch[k%ch.length];p.style.left=(x-12)+"px";p.style.top=(y-12)+"px";p.style.setProperty("--dx",((Math.random()-.5)*160)+"px");p.style.setProperty("--dy",(-60-Math.random()*90)+"px");document.body.appendChild(p);setTimeout(()=>p.remove(),1300)}}
+function render(){const c=Q[i];lock=false;$("qn").textContent="Pregunta "+(i+1)+" de "+Q.length;$("pb").style.width=(i/Q.length*100)+"%";$("q").textContent=c.q;$("fb").className="fb";$("next").hidden=true;
+ const o=$("opts");o.innerHTML="";c.o.forEach((t,k)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;b.onclick=e=>pick(k,b,e);o.appendChild(b)})}
+function pick(k,b,e){if(lock)return;lock=true;const c=Q[i],ok=k===c.a;const bs=[...$("opts").children];bs.forEach((x,j)=>{x.disabled=true;if(j===c.a)x.classList.add("ok")});if(!ok)b.classList.add("no");
+ if(ok){sc++;pop(e.clientX,e.clientY,["💗","🥭","✨"])}
+ const fb=$("fb");fb.textContent=(ok?"¡Bien! ":"Casi. ")+c.f[ok?0:1];fb.className="fb on";$("next").hidden=false;$("next").textContent=i===Q.length-1?"Ver mi resultado":"Siguiente";$("next").focus()}
+$("next").onclick=()=>{i++;if(i<Q.length){render()}else end()};
+function end(){show("s-end");$("score").textContent=sc+" / "+Q.length;
+ let t,m,v;
+ if(sc===Q.length){t="Perfecto. Sos mi 11:11.";m="Dieciséis de dieciséis. Te lo merecés todo, wawa.";v="PREMIO DOBLE: <b>dos videollamadas largas, sin mirar el reloj</b>, más un audio mío cantando (mal, pero con ganas)."}
+ else if(sc>=12){t="Me conocés de memoria.";m="Casi perfecto. Lo que falló lo compenso con cariño, jaja.";v="PREMIO: <b>una videollamada larga, sin mirar el reloj</b>."}
+ else if(sc>=7){t="Vas por buen camino.";m="Te falta conocerme un poco más. Por suerte tenemos tiempo y muchas ganas.";v="PREMIO: <b>un audio mío contándote lo que fallaste</b>, con todos los detalles."}
+ else{t="Ay, bebota.";m="Preguntame más cosas, que yo te las contesto todas.";v="PREMIO: <b>un abrazo largo apenas nos veamos</b>, para empezar de cero."}
+ $("et").textContent=t;$("em").textContent=m;$("vale").innerHTML=v+"<br><small>Vale por una vez. Mostrame esta pantalla para reclamarlo.</small>";
+ if(sc>=12)pop(innerWidth/2,innerHeight/2,["💛","🎉","🥭","💗","✨"])}
+$("go").onclick=()=>{i=0;sc=0;show("s-q");render()};
+$("again").onclick=()=>{i=0;sc=0;show("s-start")};
+$("tg").onclick=()=>{const d=document.documentElement;const dark=d.getAttribute("data-theme")==="dark"||(!d.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);d.setAttribute("data-theme",dark?"light":"dark")};
+</script>
+</body>
+</html>
